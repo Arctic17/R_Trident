@@ -59,9 +59,9 @@ params.rho_aluminum = 2700;
 params.rho_steel = 7850;        
 
 % Bicep
-params.bicep_length = 170; 
-params.bicep_width  = 16;   
-params.bicep_height = 30;
+params.bicep_length = 160; 
+params.bicep_width  = 10;   
+params.bicep_height = 25;
 params.bicep_geo =  [params.bicep_length params.bicep_width params.bicep_height];
 
 % Forearm 

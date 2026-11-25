@@ -1,19 +1,14 @@
-%% Master_Run.m - Single Simulation Deep-Dive & Justification Suite
-% Executes a single high-fidelity run with all combination variables,
-% dense data logging, and full kinematics/dynamics/3D trajectory plots.
 clear; clc; close all;
-
-%% 1. Load Baseline Parameters
 disp('Loading Base Configuration...');
 run('BaseSkript.m');
 
-%% 2. Output Directory Setup
 base_out_folder = fullfile('MotorValidation', 'Single_Run_Results');
 if ~exist(base_out_folder, 'dir')
     mkdir(base_out_folder);
 end
 
-%% 3. Motor Catalog & Active Configuration Overrides
+
+%% Motor Catalog 
 % Motor Database: [I_rotor (kg*m^2), Tau_Continuous (Nm), Tau_Peak (Nm)]
 motor_labels = {
     'EC 90 flat Open Rotor 48V', ...
@@ -28,20 +23,18 @@ motor_opts = [
     8.21e-5, 0.441, 2.650
 ];
 
-% =========================================================================
-% DESIGN SELECTION CONFIGURATION
-% =========================================================================
 m_idx                 = 3;     % Motor Index: 1 (EC 90), 2 (EC 60), 3 (EC-i 52)
 params.bicep_length   = 160;   % [mm] Swept options: 200, 180, 160
 params.forearm_length = 380;   % [mm] Swept options: 420, 400, 380, 360, 340
 params.R_belt         = 2.0;   % Reduction ratio: 1.0 (Direct Drive), 2.0, 3.0
 params.enable_belt    = (params.R_belt > 1.0);
 
-% Build clean configuration and display tags
 config_tag = sprintf('L1-%d_L2-%d_R-%.1f_%s', ...
     params.bicep_length, params.forearm_length, params.R_belt, motor_labels{m_idx});
 
-%% 4. Dynamic Geometric, Mass & Transmission Calculations
+
+
+%% Dynamic Geometric, Mass & Transmission 
 % Dynamic mass recalculation based on geometry and materials
 params.rod_diameter = 5.0; % [mm]
 bicep_vol = (params.bicep_length * params.bicep_width * params.bicep_height) * 1e-9;
@@ -72,7 +65,7 @@ else
     params.I_pulley_arm   = 9.0e-5;  
 end
 
-%% 5. Trajectory & High-Fidelity Simulation Settings
+%% Trajectory & High-Fidelity Simulation Settings
 params.m_payload             = 0.0;            
 params.cycle_time            = 0.5;                  
 params.sim_time              = 13;                    
