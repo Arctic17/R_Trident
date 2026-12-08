@@ -1,12 +1,12 @@
 %% Delta_Workspace_Analyzer_Relative.m
 % Standalone 3D Workspace Grapher & Relative Optimal Cylinder Calculator
-clear; clc; close all;
+
 
 % =========================================================================
 % 1. ROBOT PHYSICAL PARAMETERS (Self-Contained)
 % =========================================================================
-params.L = 160.0;               % Bicep length [mm]
-params.l = 380.0;               % Forearm length [mm]
+params.L = 150.0;               % Bicep length [mm]
+params.l = 315.0;               % Forearm length [mm]
 params.f = 120.0;               % Base radius [mm]
 params.e = 40.0;                % Tool plate radius [mm]
 params.phi = [0, 120, 240];     % Motor mounting angles [deg]
